@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { SectionHeader, Band, WorkflowStep } from '../../components/sections.js';
 import { Card, ComparisonCard } from '../../design/card.js';
@@ -7,7 +7,14 @@ import { Chip } from '../../design/chip.js';
 import { CompassMark, LocationPin, NeighbourhoodGrid } from '../../design/decorations.js';
 import { SearchField } from '../../design/input.js';
 import { Accordion, AccordionItem } from '../../design/primitives.js';
-import { LeadModal } from '../leads/lead-modal.js';
+/*
+ * The modal is fetched only when a map square is actually clicked. Most
+ * landing-page visitors never open it, and Lighthouse measured it as fully
+ * unused JavaScript on this screen.
+ */
+const LeadModal = lazy(() =>
+  import('../leads/lead-modal.js').then((module) => ({ default: module.LeadModal })),
+);
 import { PixelMap } from '../map/index.js';
 import type { MapLead } from '../map/index.js';
 import { api, subscribeToRun, type RunEvent } from '../../lib/api.js';
@@ -470,13 +477,17 @@ export function Home() {
           than a summary band below the map. Two ways to review the same lead
           should not produce two different views of it.
         */}
-      <LeadModal
-        leadId={leadId}
-        onClose={() => setLeadId(null)}
-        onOpenChange={(open) => {
-          if (!open) setLeadId(null);
-        }}
-      />
+      {leadId !== null && (
+        <Suspense fallback={null}>
+          <LeadModal
+            leadId={leadId}
+            onClose={() => setLeadId(null)}
+            onOpenChange={(open) => {
+              if (!open) setLeadId(null);
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

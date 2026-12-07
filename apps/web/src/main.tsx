@@ -1,14 +1,30 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { AppProviders, AppShell } from './app/shell.js';
 import { Home } from './features/home/index.js';
-import { LeadsScreen } from './features/leads/index.js';
-import { DashboardScreen } from './features/dashboard/index.js';
-import { RunsScreen } from './features/runs/index.js';
-import { SettingsScreen } from './features/settings/index.js';
 import { NotFound } from './features/not-found/index.js';
 import './design/global.css';
+
+/*
+ * Only the home screen ships in the first bundle: it is the page a visitor
+ * lands on, and Lighthouse measured most of the rest — the leads grid, the
+ * dashboard, runs and settings — as unused JavaScript there. Every other
+ * screen loads on first navigation instead, behind the shell's Suspense
+ * fallback, which keeps the header in place while the chunk arrives.
+ */
+const LeadsScreen = lazy(() =>
+  import('./features/leads/index.js').then((module) => ({ default: module.LeadsScreen })),
+);
+const DashboardScreen = lazy(() =>
+  import('./features/dashboard/index.js').then((module) => ({ default: module.DashboardScreen })),
+);
+const RunsScreen = lazy(() =>
+  import('./features/runs/index.js').then((module) => ({ default: module.RunsScreen })),
+);
+const SettingsScreen = lazy(() =>
+  import('./features/settings/index.js').then((module) => ({ default: module.SettingsScreen })),
+);
 
 /**
  * Routes.

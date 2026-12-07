@@ -6,11 +6,15 @@
  * styles live with their components.
  */
 
-/* Fonts are self-hosted so the app works fully offline. */
-@import '@fontsource/space-grotesk/400.css';
+/*
+ * Fonts are self-hosted so the app works fully offline. Only the weights the
+ * design actually uses ship: Space Grotesk 500/700 (display type below),
+ * JetBrains Mono 500/700 (`.mono` is 500, its bold labels are 700), and
+ * Inter 400/500/600 (body, medium, semibold). A 400 of either display face
+ * was declared but never requested by any rule.
+ */
 @import '@fontsource/space-grotesk/500.css';
 @import '@fontsource/space-grotesk/700.css';
-@import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/700.css';
 @import '@fontsource/inter/400.css';
