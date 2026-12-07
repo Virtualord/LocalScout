@@ -47,12 +47,16 @@ export function createApp(runtime: AppRuntime): Hono {
     c.header('X-Frame-Options', 'DENY');
     c.header('Referrer-Policy', 'no-referrer');
     c.header('Cross-Origin-Resource-Policy', 'same-origin');
+    c.header('Cross-Origin-Opener-Policy', 'same-origin');
+    c.header('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
     c.header('Permissions-Policy', 'geolocation=(), camera=(), microphone=()');
     // No remote origins at all: the app is entirely local, so any attempt to
     // load a script or font from elsewhere is either a mistake or an attack.
+    // Trusted Types is required because nothing in the app assigns HTML from
+    // strings (no innerHTML sinks), so a string reaching one is an attack.
     c.header(
       'Content-Security-Policy',
-      "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://localhost:8787 http://127.0.0.1:8787 ws://localhost:5173 ws://127.0.0.1:5173; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http://localhost:8787 http://127.0.0.1:8787 ws://localhost:5173 ws://127.0.0.1:5173; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'",
     );
     /*
      * API answers are never cached: a run's progress or a lead's status is

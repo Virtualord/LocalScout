@@ -97,6 +97,18 @@ describe('serving the web build', () => {
     expect(response.headers.get('cache-control')).toBe('no-cache');
   });
 
+  it('sets the security headers, including HSTS, COOP and Trusted Types', async () => {
+    const response = await get(buildApp(), '/');
+    expect(response.headers.get('strict-transport-security')).toContain('max-age=63072000');
+    expect(response.headers.get('strict-transport-security')).toContain('includeSubDomains');
+    expect(response.headers.get('cross-origin-opener-policy')).toBe('same-origin');
+    expect(response.headers.get('content-security-policy')).toContain(
+      "require-trusted-types-for 'script'",
+    );
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(response.headers.get('x-frame-options')).toBe('DENY');
+  });
+
   it('serves hashed assets as immutable', async () => {
     const response = await get(buildApp(), '/assets/app-abc123.js');
     expect(response.status).toBe(200);
