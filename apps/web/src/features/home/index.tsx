@@ -363,7 +363,7 @@ export function Home() {
       <Band id="score" tone="dark">
         <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
           <div>
-            <p className="eyebrow text-amber/80">Evidence, not vibes</p>
+            <p className="eyebrow text-amber">Evidence, not vibes</p>
             <h2 className="display display-section mt-4">
               <span className="block text-paper">One score, </span>
               <span className="block text-coral">twelve measurements.</span>
@@ -394,7 +394,7 @@ export function Home() {
             },
           ].map((item) => (
             <Card key={item.index} className="p-6" static>
-              <span className="mono text-[11px] font-bold tracking-[0.2em] text-amber">
+              <span className="mono text-[11px] font-bold tracking-[0.2em] text-coral-deep">
                 {item.index}
               </span>
               <h3 className="display mt-3 text-xl text-ink">{item.title}</h3>
@@ -423,7 +423,7 @@ export function Home() {
               key={role}
               className="flex items-baseline justify-between gap-4 border-b border-paper/20 py-4"
             >
-              <span className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-amber/75">
+              <span className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-amber">
                 {role}
               </span>
               <span className="mono text-[13px] text-paper">{value}</span>

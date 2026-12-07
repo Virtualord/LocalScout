@@ -252,7 +252,7 @@ export function Footer() {
 
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <p className="mono text-[10px] font-bold uppercase tracking-[0.18em] text-amber/80">
+              <p className="mono text-[10px] font-bold uppercase tracking-[0.18em] text-amber">
                 {column.title}
               </p>
               <ul className="mt-3 space-y-2">
