@@ -19,6 +19,7 @@ config/sender.local.json
 !.env.example
 
 # Test output
+Lighthouse/
 coverage/
 playwright-report/
 test-results/
